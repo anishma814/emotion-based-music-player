@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Emotion-Based Music Recommendation</title>
+</head>
+<body class="bg-gray-800 text-white">
+    <div class="container mx-auto p-5">
+        <h1 class="text-4xl font-bold mb-4 text-center">Emotion-Based Music Recommendation</h1>
+
+        <!-- Display the detected emotion -->
+        <div class="text-center mb-6">
+            <p class="text-2xl mb-2">Detected Emotion: {{ mood }}</p>
+            {% comment %} {% if emoji_path %}
+                <img src="{% static emoji_path %}" alt="Emotion" class="mx-auto h-32 w-32">
+            {% endif %} {% endcomment %}
+        </div>
+
+        <!-- Sad emotion quotes -->
+        {% if mood == "Sad" %}
+            <div class="text-center mb-6">
+                {% comment %} <p class="text-lg italic">"The deepest pain makes the sweetest songs."</p>
+                <p class="text-lg italic">"Tears water the seeds of hope."</p> {% endcomment %}
+
+                <p style="font-size: 20px;" class="italic">"The deepest pain makes the sweetest songs."</p> <p style="font-size: 20px;" class="italic">"Tears water the seeds of hope."</p>
+            </div>
+        {% endif %}
+
+        <!-- Display recommended music -->
+        <h2 class="text-3xl font-semibold mb-4 text-center">Recommended Music</h2>
+        
+        {% if not songs %}
+            <p class="text-center text-xl">No songs found for this mood.</p>
+        {% else %}
+            <!-- Fallback button for manual playback -->
+            <div class="text-center mb-6">
+                <button id="start-playback" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded hidden">
+                    Start Playback
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for song in songs %}
+                    <div class="bg-gray-700 p-4 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">{{ song.name }}</h3>
+                        <div class="text-center">
+                            <audio controls class="w-full song-audio" data-index="{{ forloop.counter0 }}">
+                                <source src="{{ song.audio_url }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Spotify link -->
+            <div class="text-center mt-6">
+                <a href="https://open.spotify.com/search/{{ mood }}" target="_blank" class="text-blue-400 hover:underline">
+                    See more {{ mood }} songs on Spotify
+                </a>
+            </div>
+
+            <!-- JavaScript to handle playback -->
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const audioElements = document.querySelectorAll(".song-audio");
+                    const startButton = document.getElementById("start-playback");
+
+                    if (audioElements.length > 0) {
+                        const firstAudio = audioElements[0];
+                        firstAudio.play().catch(error => {
+                            console.log("Autoplay blocked:", error);
+                            startButton.classList.remove("hidden");
+                        });
+
+                        startButton.addEventListener("click", function () {
+                            firstAudio.play().catch(err => console.log("Manual play failed:", err));
+                            startButton.classList.add("hidden");
+                        });
+                    }
+                });
+            </script>
+        {% endif %}
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Add Song</title>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="container mx-auto p-6">
+        <h1 class="text-4xl font-bold mb-6 text-center">Add a New Song</h1>
+
+        <div class="max-w-md mx-auto bg-gray-800 p-6 rounded-lg shadow-lg">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block text-lg mb-2" for="name">Song Name</label>
+                    <input type="text" name="name" id="name" class="w-full p-2 rounded bg-gray-700 text-white" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-lg mb-2" for="mood">Mood</label>
+                    <input type="text" name="mood" id="mood" class="w-full p-2 rounded bg-gray-700 text-white" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-lg mb-2" for="language">Language (Optional)</label>
+                    <input type="text" name="language" id="language" class="w-full p-2 rounded bg-gray-700 text-white">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-lg mb-2" for="audio_file">Audio File</label>
+                    <input type="file" name="audio_file" id="audio_file" class="w-full p-2 rounded bg-gray-700 text-white" accept="audio/*" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded">
+                    Add Song
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

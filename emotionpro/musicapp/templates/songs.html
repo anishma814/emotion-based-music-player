@@ -1,0 +1,39 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>All Songs</title>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="container mx-auto p-6">
+        <h1 class="text-4xl font-bold mb-6 text-center">All Songs</h1>
+
+        {% if not songs %}
+            <p class="text-center text-xl">No songs available.</p>
+        {% else %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for song in songs %}
+                    <div class="bg-gray-800 rounded-lg shadow-lg p-4 hover:bg-gray-700 transition">
+                        <h3 class="text-xl font-semibold mb-2">{{ song.name }}</h3>
+                        
+                        {% if song.language %}
+                            <p class="text-sm text-gray-400">Language: {{ song.language }}</p>
+                        {% endif %}
+                        <div class="mt-4">
+                            <audio controls class="w-full">
+                                <source src="{{ song.audio_file.url }}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
